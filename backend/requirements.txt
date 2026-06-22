@@ -1,0 +1,65 @@
+# ─── CyberGuard Backend — Python Dependencies ────────────────────────────────
+
+# FastAPI core
+starlette>=0.37.2,<0.39.0
+psycopg2-binary
+fastapi==0.115.0
+qrcode==7.4.2
+uvicorn[standard]==0.30.6
+python-multipart==0.0.9
+websockets==13.1
+
+# Database
+asyncpg==0.29.0
+sqlalchemy[asyncio]==2.0.35
+alembic==1.13.3
+
+# Auth & Security
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+# IMPORTANT: passlib 1.7.4 (unmaintained since 2020) detects the installed
+# bcrypt version via bcrypt.__about__.__version__. bcrypt removed the
+# __about__ module in 4.1.0, which makes passlib raise
+# "AttributeError: module 'bcrypt' has no attribute '__about__'" the moment
+# any password is hashed or verified — i.e. on the very first registration
+# or login. bcrypt==4.0.1 is the last release that still has __about__.
+bcrypt==4.0.1
+cryptography==43.0.1
+
+# Task queue
+celery[redis]==5.4.0
+redis==5.1.0
+celery-redbeat==2.2.0          # Redis-based celery beat scheduler (PyPI name differs from import name)
+kombu==5.3.4
+croniter==3.0.3                # cron expression parsing for scheduled scans
+
+# HTTP / scanning
+httpx==0.27.2                  # Async HTTP client — used for all scanning + integrations (Slack/Jira/Teams)
+python-nmap==0.7.1             # Network port scanning
+dnspython==2.6.1               # DNS resolution for subdomain enumeration
+
+# Data validation
+pydantic==2.9.2
+pydantic-settings==2.5.2
+email-validator==2.2.0
+
+# AI
+openai==1.51.0
+
+# PDF generation
+reportlab==4.2.2
+
+# Email
+aiosmtplib==3.0.1
+
+# Payments / Storage
+stripe==10.12.0
+boto3==1.35.32                 # Optional S3 storage backend
+
+# Logging
+structlog==24.4.0
+
+# Utilities
+httptools==0.6.1
+certifi==2024.8.30
+urllib3==2.2.3

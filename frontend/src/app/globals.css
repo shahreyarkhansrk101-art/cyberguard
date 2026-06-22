@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Theme tokens ────────────────────────────────────────────────────────────
+   Severity/brand colors (accent, purple, green, yellow, red) stay identical
+   across themes on purpose — in a security console, severity color meaning
+   must never shift between light and dark mode. Only surface/text tokens
+   (bg, panel, panel2, border, border2, text, muted) change. */
+:root,
+.dark {
+  /* XSHEHR brand surfaces — #0A1220 / #111827 from brand sheet */
+  --bg:      10 18 32;
+  --panel:   17 24 39;
+  --panel2:  22 30 48;
+  --border:  30 41 59;
+  --border2: 40 53 75;
+  --text:    229 231 235;
+  --muted:   100 116 139;
+  --muted2:  148 163 184;
+
+  /* XSHEHR brand blue — #0D6EFD, secondary #0052CC */
+  --accent:  13 110 253;
+  --purple:  124 58 237;
+  --green:   16 185 129;
+  --yellow:  245 158 11;
+  --red:     239 68 68;
+  --pink:    236 72 153;
+
+  --shadow:  0 4px 16px rgba(0,0,0,0.4);
+}
+
+.light {
+  --bg:      244 246 249;
+  --panel:   255 255 255;
+  --panel2:  248 250 252;
+  --border:  221 227 234;
+  --border2: 199 207 217;
+  --text:    26 32 44;
+  --muted:   100 116 139;
+  --muted2:  148 163 184;
+
+  --accent:  0 82 204;
+  --purple:  109 40 217;
+  --green:   5 150 105;
+  --yellow:  180 83 9;
+  --red:     220 38 38;
+  --pink:    219 39 119;
+
+  --shadow:  0 1px 3px rgba(15,23,42,0.08), 0 1px 2px rgba(15,23,42,0.04);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 14px; }
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--text));
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  font-feature-settings: "tnum" 1, "cv11" 1;
+}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: rgb(var(--panel)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--border2)); border-radius: 3px; }
+
+/* ── Console signature motifs ─────────────────────────────────────────────
+   A faint dot-grid (network/topology reference) and a radar sweep used on
+   auth screens — the deliberate alternative to a generic gradient blob,
+   consistent with the genre this product lives in (scan consoles). */
+.grid-texture {
+  background-image: radial-gradient(circle, rgb(var(--border2) / 0.6) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.scanline {
+  position: relative;
+  overflow: hidden;
+}
+.scanline::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgb(var(--accent) / 0.9), transparent);
+  animation: sweep 4s linear infinite;
+  box-shadow: 0 0 12px 1px rgb(var(--accent) / 0.6);
+}
+@keyframes sweep {
+  0%   { top: -2px; opacity: 0; }
+  8%   { opacity: 1; }
+  92%  { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+.mono-label {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  letter-spacing: 0.06em;
+}
+.brand-text {
+  font-family: 'Orbitron', 'JetBrains Mono', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+@layer components {
+  .card {
+    @apply bg-panel border border-border rounded-lg p-5;
+  }
+  .btn {
+    @apply inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold
+           transition-all duration-150 cursor-pointer border-0 no-underline;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-bg hover:opacity-90;
+  }
+  .btn-purple {
+    @apply btn bg-purple text-white hover:opacity-90;
+  }
+  .btn-outline {
+    @apply btn bg-transparent text-text border border-border hover:border-accent hover:text-accent;
+  }
+  .btn-danger {
+    @apply btn bg-red/10 text-red border border-red/30 hover:bg-red/20;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+  .input {
+    @apply w-full bg-bg border border-border2 rounded-lg px-3 py-2 text-sm text-text
+           focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/20
+           placeholder:text-muted transition-all duration-150;
+  }
+  .label {
+    @apply block text-xs font-bold uppercase tracking-wide text-muted mb-1.5;
+  }
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-bold;
+  }
+  .badge-critical { @apply badge bg-red/15 text-red border border-red/30; }
+  .badge-high     { @apply badge bg-yellow/15 text-yellow border border-yellow/30; }
+  .badge-medium   { @apply badge bg-yellow/10 text-yellow border border-yellow/20; }
+  .badge-low      { @apply badge bg-blue-500/15 text-blue-400 border border-blue-500/30; }
+  .badge-info     { @apply badge bg-muted/15 text-muted border border-muted/30; }
+  .sev-dot {
+    @apply w-2 h-2 rounded-full flex-shrink-0;
+  }
+}
+
+/* Animations */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, rgb(var(--panel)) 25%, rgb(var(--panel2)) 50%, rgb(var(--panel)) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 6px;
+}
