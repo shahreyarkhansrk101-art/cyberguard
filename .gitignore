@@ -32,3 +32,4 @@ backend/reports/*.pdf
 # OS
 .DS_Store
 Thumbs.db
+.env
