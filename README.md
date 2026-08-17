@@ -1,6 +1,6 @@
-# 🛡️ CyberGuard Enterprise
+# 🛡️ CyberGuard 
 
-**Web Application Security Intelligence Platform** — competes with Burp Suite Enterprise, Nessus, and Rapid7 InsightVM.
+**Web Application Security Intelligence Platform**
 
 FastAPI + PostgreSQL + Celery/RabbitMQ backend, Next.js 14 frontend, and a native Electron desktop app for Linux/Windows/macOS.
 
@@ -66,15 +66,7 @@ Open **http://localhost:3000** and register your first account.
 
 ---
 
-## 💰 Pricing Tiers (as specified)
 
-| Plan | Price | Scans/mo | Modules |
-|---|---|---|---|
-| **Free** | $0 | 10 | Headers, SSL, basic SQLi/XSS |
-| **Professional** | $1,000/mo | 500 | Full OWASP Top 10, network scanning, CVE matching, API testing, integrations |
-| **Expert** | $3,000/mo | Unlimited | + AI analysis, continuous monitoring, CI/CD, cloud scanning, compliance reports |
-
-Configure real Stripe billing by setting `STRIPE_SECRET_KEY`, `STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET` and the `STRIPE_PRICE_*` IDs in `.env`. Until configured, checkout runs in demo mode (instantly upgrades the plan without payment).
 
 ---
 
